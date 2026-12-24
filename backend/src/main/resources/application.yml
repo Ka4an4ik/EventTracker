@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: eventtracker
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  datasource:
+    url: ${EVENTTRACKER_DB_URL:jdbc:postgresql://localhost:5432/eventtracker_db}
+    username: ${EVENTTRACKER_DB_USER:eventtracker}
+    password: ${EVENTTRACKER_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  address: ${EVENTTRACKER_HOST:127.0.0.1}
+  port: ${EVENTTRACKER_PORT:8081}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${EVENTTRACKER_SECURE_COOKIE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
