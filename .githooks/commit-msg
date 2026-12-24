@@ -1,0 +1,12 @@
+#!/bin/sh
+
+IFS= read -r subject < "$1"
+
+case "$subject" in
+    "Merge "*|"Revert "*) exit 0 ;;
+esac
+
+if ! printf '%s\n' "$subject" | grep -Eq '^(build|chore|ci|docs|feat|fix|perf|refactor|style|test)(\([[:alnum:]_./-]+\))?!?: [^[:space:]]'; then
+    printf '%s\n' 'Используйте формат Conventional Commits, например chore: initialize project' >&2
+    exit 1
+fi

@@ -1,0 +1,6 @@
+spring:
+  flyway:
+    default-schema: eventtracker_integration
+  jpa:
+    properties:
+      hibernate.default_schema: eventtracker_integration
